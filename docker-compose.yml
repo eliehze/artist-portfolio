@@ -1,0 +1,19 @@
+services: #Defines the services Docker should run
+  postgres:  #	Name of our database service
+    image: postgres:17 #Uses PostgreSQL version 17
+    container_name: artist-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres #Database username
+      POSTGRES_PASSWORD: artist_password  #The password is an example for local development, not production.
+      POSTGRES_DB: artist_db #Database to create
+
+    ports:
+      - "127.0.0.1:5432:5432" #Makes the database accessible from your computer
+
+    volumes: #Stores data persistently
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
