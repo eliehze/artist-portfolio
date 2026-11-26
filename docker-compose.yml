@@ -1,6 +1,6 @@
 services: #Defines the services Docker should run
   postgres:  #	Name of our database service
-    image: postgres:17 #Uses PostgreSQL version 17
+    image: postgres:18 #Uses PostgreSQL version 17
     container_name: artist-postgres
     restart: unless-stopped
 
@@ -10,10 +10,10 @@ services: #Defines the services Docker should run
       POSTGRES_DB: artist_db #Database to create
 
     ports:
-      - "127.0.0.1:5432:5432" #Makes the database accessible from your computer
+      - "127.0.0.1:5433:5432" #Makes the database accessible from your computer
 
     volumes: #Stores data persistently
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
 
 volumes:
   postgres_data:
